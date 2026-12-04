@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RightWay — Travel smarter</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#315b49;--light:#e8efe5;--ink:#23372e}
+body{margin:0;background:#f7f7f0;color:var(--ink);font-family:system-ui,-apple-system,sans-serif;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6%;border-bottom:1px solid #ddd}
+.logo{font-size:26px;font-weight:800;letter-spacing:-1px}
+main{max-width:1000px;margin:auto;padding:24px}
+.hero{padding:48px 0}
+h1{font-size:clamp(36px,6vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0}
+h2{letter-spacing:-.7px}
+p{color:#59675e}
+.card{background:white;border:1px solid #dfe5db;border-radius:22px;padding:25px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+button,.btn{background:var(--green);color:white;border:0;border-radius:12px;padding:13px 20px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{opacity:.85}
+.option{display:block;width:100%;margin:10px 0;text-align:left;background:var(--light);color:var(--ink)}
+.tag{display:inline-block;background:var(--light);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700}
+.warning{background:#fff1df;color:#98521c}
+.station{padding:15px;border-left:3px solid #8aa48b;margin-left:8px}
+.track{height:9px;background:#e6eae4;border-radius:10px;overflow:hidden}
+#bar{height:100%;width:0;background:#739a79;transition:width .3s}
+input[type=range]{width:100%;accent-color:var(--green)}
+label{display:block;margin-top:16px}
+.big{font-size:38px;font-weight:800}
+small{color:#69766d}
+footer{text-align:center;padding:30px;color:#69766d}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{color:var(--green);font-size:14px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">↗ RightWay</div>
+<button onclick="toggleLang()">EN / 中文</button>
+</header>
+<main>
+<section class="hero">
+<span class="tag">INDEPENDENT PRODUCT PROTOTYPE</span>
+<h1 data-en="Go places.<br>Not the wrong places." data-zh="去想去的地方。<br>别走错方向。">Go places.<br>Not the wrong places.</h1>
+<p data-en="A gamified travel assistant that helps you identify risks, verify your itinerary and prepare for the unexpected." data-zh="通过游戏化核验、风险分析和应急预案，帮助你避免出行失误。">A gamified travel assistant that helps you identify risks, verify your itinerary and prepare for the unexpected.</p>
+<a class="btn" href="#challenge" data-en="Start your challenge →" data-zh="开始出行挑战 →">Start your challenge →</a>
+</section>
+<nav>
+<a href="#trip">Itinerary</a>
+<a href="#challenge">Challenge</a>
+<a href="#risk">Risk analysis</a>
+<a href="#local">Local intelligence</a>
+<a href="#about">About</a>
+</nav>
+
+<section class="card" id="trip">
+<span class="tag warning">HIGH-RISK TRANSFER</span>
+<h2 data-en="Your next adventure" data-zh="你的下一次旅行">Your next adventure</h2>
+<p>Monday, 7 December 2026 · Demo itinerary</p>
+<div class="station"><strong>10:56 — Xingyi South 兴义南</strong><br><small>G9568</small></div>
+<div class="station"><strong>13:05 — Guiyang North 贵阳北</strong></div>
+<div class="card warning">
+<strong>54-minute cross-station transfer</strong>
+<p>贵阳北 → 贵阳东<br>Exit, ride-hailing, security and boarding.</p>
+</div>
+<div class="station"><strong>13:59 — Guiyang East 贵阳东</strong><br><small>G917</small></div>
+<div class="station"><strong>18:59 — Hong Kong West Kowloon 香港西九龙</strong></div>
+</section>
+
+<section class="card" id="challenge">
+<span class="tag">MISSION 01</span>
+<h2 data-en="Travel verification challenge" data-zh="出行防错闯关">Travel verification challenge</h2>
+<p id="progress">0 / 8 completed</p>
+<div class="track"><div id="bar"></div></div>
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="feedback" role="status"></p>
+</section>
+
+<section class="card" id="risk">
+<h2 data-en="Transfer risk calculator" data-zh="换乘风险计算器">Transfer risk calculator</h2>
+<p>Adjust the estimated time for each stage.</p>
+<div id="sliders"></div>
+<div class="grid">
+<div><small>Available minutes</small><div class="big">54</div></div>
+<div><small>Remaining buffer</small><div class="big" id="buffer"></div></div>
+</div>
+<strong id="riskStatus"></strong>
+<p><small>Illustrative estimates only. Includes a 5-minute boarding cutoff assumption. Actual station rules and traffic must be verified.</small></p>
+</section>
+
+<section class="card" id="local">
+<h2 data-en="Local intelligence" data-zh="本地化交通推荐">Local intelligence</h2>
+<p>Select your destination to explore local transport options.</p>
+<select id="city" onchange="showCity()" style="padding:12px;width:100%;border:1px solid #ddd;border-radius:10px;font-size:16px">
+<option value="guiyang">Guiyang 贵阳</option>
+<option value="hk">Hong Kong 香港</option>
+<option value="sg">Singapore 新加坡</option>
+<option value="macau">Macau 澳门</option>
+</select>
+<div id="cityResult"></div>
+<small>Platform suggestions are illustrative, not live availability or price comparisons.</small>
+</section>
+
+<section class="card">
+<h2 data-en="Always have a backup plan" data-zh="永远准备备用方案">Always have a backup plan</h2>
+<div class="grid">
+<div><span class="tag">PLAN A</span><h3>Reserve a ride</h3><p>Compare station pickup services. Confirm the driver, waiting policy and pickup location.</p></div>
+<div><span class="tag">PLAN B</span><h3>Driver cancels</h3><p>Compare alternative ride-hailing platforms and the station taxi queue.</p></div>
+<div><span class="tag">PLAN C</span><h3>Connection at risk</h3><p>Check alternative trains and change or refund eligibility before departure.</p></div>
+</div>
+<a class="btn" href="https://www.12306.cn/" target="_blank" rel="noopener">Check railway options ↗</a>
+</section>
+
+<section class="card" id="about">
+<span class="tag">PRODUCT CASE STUDY</span>
+<h2>Why RightWay?</h2>
+<p>RightWay originated from a real travel problem: confusing similarly named railway stations and missing flights.</p>
+<p>The project explores how active verification, gamification, location-aware recommendations and contingency planning can reduce preventable travel mistakes.</p>
+<h3>Product roadmap</h3>
+<div class="grid">
+<div><strong>01 · Current prototype</strong><p>Interactive verification quiz, risk calculator and city-based recommendations.</p></div>
+<div><strong>02 · Planned AI integration</strong><p>Ticket image recognition, itinerary extraction and personalized planning.</p></div>
+<div><strong>03 · Future development</strong><p>Live traffic data, dynamic reminders and location-based risk alerts.</p></div>
+</div>
+<p><small>This is a client-side product prototype. Live AI, booking services, notifications and background location monitoring are not yet integrated.</small></p>
+</section>
+</main>
+<footer>RightWay · Independent Product Project · 2026</footer>
+
+<script>
+let lang='en',current=0;
+const questions=[
+['What is your travel year?','你的出行年份是哪一年？',['2027','2026','2025'],1],
+['What is your departure date?','你的出发日期是哪一天？',['6 December','17 December','7 December'],2],
+['When does your first train depart?','第一趟列车什么时候出发？',['10:56 AM','10:56 PM','12:56 PM'],0],
+['Which station do you depart from?','你从哪个车站出发？',['Xingyi 兴义','Xingyi South 兴义南','Guiyang South 贵阳南'],1],
+['Where do you get off the first train?','第一趟车在哪里下车？',['Guiyang East 贵阳东','Guiyang 贵阳','Guiyang North 贵阳北'],2],
+['Where does G917 depart?','G917从哪个站出发？',['Guiyang East 贵阳东','Guiyang North 贵阳北','Guiyang South 贵阳南'],0],
+['What time does G917 depart?','G917几点发车？',['01:59 AM','13:59 / 1:59 PM','15:59 / 3:59 PM'],1],
+['Which ride-hailing route is correct?','正确的打车路线是哪一条？',['贵阳东 → 贵阳北','贵阳北 → 贵阳站','贵阳北 → 贵阳东'],2]
+];
+function renderQuiz(){
+document.getElementById('progress').textContent=current+' / '+questions.length+' completed';
+document.getElementById('bar').style.width=current/questions.length*100+'%';
+const box=document.getElementById('options');
+box.innerHTML='';
+document.getElementById('feedback').textContent='';
+if(current===questions.length){
+document.getElementById('question').textContent=lang==='en'?'🏆 Verification complete!':'🏆 闯关成功！';
+const p=document.createElement('p');
+p.textContent='Demo completed. Verify your actual issued tickets and ride reservation before departure.';
+box.appendChild(p);
+const b=document.createElement('button');
+b.textContent='Try again';
+b.onclick=()=>{current=0;renderQuiz()};
+box.appendChild(b);return;
+}
+const q=questions[current];
+document.getElementById('question').textContent=q[lang==='en'?0:1];
+q[2].forEach((answer,i)=>{
+const b=document.createElement('button');
+b.className='option';b.textContent=answer;
+b.onclick=()=>{
+if(i===q[3]){current++;renderQuiz()}
+else{document.getElementById('feedback').textContent=lang==='en'?'Not quite. Check the itinerary and try again.':'答案不正确，请重新核对行程后再试。'}
+};box.appendChild(b);
+});
+}
+const stages=[
+['Exit station',8,20],
+['Wait for driver',5,25],
+['Driving time',25,60],
+['Security and walking',10,30],
+['Train delay',0,30]
+];
+stages.forEach((s,i)=>{
+const label=document.createElement('label');
+label.innerHTML=s[0]+' — <strong id="v'+i+'">'+s[1]+'</strong> min';
+const input=document.createElement('input');
+input.type='range';input.min=0;input.max=s[2];input.value=s[1];input.id='s'+i;
+input.oninput=calculate;
+document.getElementById('sliders').append(label,input);
+});
+function calculate(){
+let total=5;
+stages.forEach((s,i)=>{
+let n=Number(document.getElementById('s'+i).value);
+total+=n;document.getElementById('v'+i).textContent=n;
+});
+let b=54-total;
+document.getElementById('buffer').textContent=b+' min';
+document.getElementById('buffer').style.color=b<10?'#b65b32':'#315b49';
+document.getElementById('riskStatus').textContent=b<0?'Critical: consider changing trains.':b<10?'High risk: prepare an alternative.':'Some buffer remains; verify actual conditions.';
+}
+const cities={
+guiyang:'Didi 滴滴 · Amap 高德 · CaoCao 曹操. Compare pickup time, advance reservations and waiting policies.',
+hk:'MTR Mobile · Uber · Local taxis. Compare rail connections and road travel.',
+sg:'Grab · Gojek · CDG Zig. Compare pickup estimates and fares.',
+macau:'Local buses · Licensed taxis · Macau Radio Taxi. Verify current service and payment options.'
+};
+function showCity(){
+document.getElementById('cityResult').innerHTML='<p>'+cities[document.getElementById('city').value]+'</p>';
+}
+function toggleLang(){
+lang=lang==='en'?'zh':'en';
+document.documentElement.lang=lang;
+document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=el.dataset[lang]);
+renderQuiz();
+}
+renderQuiz();calculate();showCity();
+</script>
+</body>
+</html>
